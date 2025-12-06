@@ -1,0 +1,2 @@
+{"timestamp": "2025-12-06T21:30:39.928627", "educational_purpose": true, "test_data": true, "captured_data": {"username": "usuario_prueba", "password": "TestPassword123!"}, "client_info": {"ip": "172.30.0.20", "port": 35264}, "disclaimer": "ESTOS SON DATOS DE PRUEBA - NO DATOS REALES"}
+{"timestamp": "2025-12-06T21:31:35.765226", "educational_purpose": true, "test_data": true, "captured_data": {"username": "usuario_prueba", "password": "TestPassword123!"}, "client_info": {"ip": "172.30.0.20", "port": 54354}, "disclaimer": "ESTOS SON DATOS DE PRUEBA - NO DATOS REALES"}

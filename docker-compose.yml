@@ -1,0 +1,80 @@
+# Configuración de red aislada
+networks:
+  phishing-lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+# Servicios (contenedores)
+services:
+  # Contenedor ATACANTE (Kali Linux con BlackEye)
+  atacante:
+    build: ./atacante
+    container_name: phishing-atacante
+    hostname: kali.atacante.lab
+    networks:
+      phishing-lab:
+        ipv4_address: 172.30.0.10
+    ports:
+      # Puertos expuestos para pruebas
+      - "8080:80"        # HTTP para phishing
+      - "4430:443"       # HTTPS simulado
+      - "5330:53/udp"    # DNS falso
+      - "2222:22"        # SSH para gestión
+    volumes:
+      # Volúmenes para persistencia
+      - ./atacante/sites:/root/blackeye/sites
+      - ./atacante/logs:/root/blackeye/logs
+      - ./atacante/config:/root/config
+    environment:
+      - DEBIAN_FRONTEND=noninteractive
+      - TERM=xterm-256color
+      - PROYECTO=Investigacion_Universitaria
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null  # Mantiene el contenedor activo
+
+  # Contenedor VÍCTIMA (Ubuntu con herramientas de prueba)
+  victima:
+    build: ./victima
+    container_name: phishing-victima
+    hostname: ubuntu.victima.lab
+    networks:
+      phishing-lab:
+        ipv4_address: 172.30.0.20
+    ports:
+      # Puertos para acceso y análisis
+      - "8081:80"        # Web para reportes
+      - "2223:22"        # SSH alternativo
+    volumes:
+      # Volúmenes para resultados
+      - ./victima/scripts:/opt/scripts
+      - ./victima/results:/opt/results
+      - ./victima/config:/opt/config
+    depends_on:
+      - atacante
+    environment:
+      - TARGET_IP=172.30.0.10
+      - TARGET_PORT=80
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
+
+  # Servicio opcional: Panel de monitoreo
+  monitor:
+    image: php:8.0-apache
+    container_name: phishing-monitor
+    networks:
+      phishing-lab:
+        ipv4_address: 172.30.0.30
+    ports:
+      - "8082:80"
+    volumes:
+      - ./monitor:/var/www/html
+    depends_on:
+      - atacante
+      - victima
+    restart: unless-stopped

@@ -1,0 +1,45 @@
+{
+  "project": {
+    "name": "Investigación de Técnicas de Phishing",
+    "university": "UNIVERSIDAD INTERNACIONAL DE LA RIOJA",
+    "course": "Seguridad Informática",
+    "student": "Alejandro Jaime",
+    "professor": "Manuel Sanchez Rubio",
+    "academic_year": "2025"
+  },
+  "environment": {
+    "type": "Docker Container",
+    "isolation_level": "Network Isolation",
+    "ip_range": "172.30.0.0/24",
+    "purpose": "Educational Testing Only"
+  },
+  "security_policy": {
+    "no_real_attacks": true,
+    "local_traffic_only": true,
+    "log_all_activities": true,
+    "data_retention_days": 7,
+    "auto_cleanup": true,
+    "ethical_declaration_signed": true
+  },
+  "testing_parameters": {
+    "allowed_templates": [
+      "google_educational",
+      "facebook_educational", 
+      "instagram_educational",
+      "twitter_educational",
+      "university_portal"
+    ],
+    "test_credentials_only": true,
+    "example_credentials": {
+      "username": "test_user@university.edu",
+      "password": "TestPassword123!"
+    },
+    "warning_message_displayed": true
+  },
+  "monitoring": {
+    "log_file": "/root/blackeye/logs/activity.log",
+    "capture_file": "/root/blackeye/logs/captures.json",
+    "audit_trail": true,
+    "report_generation": true
+  }
+}
